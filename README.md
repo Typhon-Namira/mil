@@ -8,7 +8,7 @@ The complete official WearAct source is pinned as a Git submodule at
 `third_party/WearAct`.
 
 - Upstream: https://github.com/TaobaoTmall-AlgorithmProducts/WearAct
-- Pinned upstream commit: `a66095ecdbc322cd2b2cb6169a0d4e1ad499c322e`
+- Pinned upstream commit: `a66095ecdbc322cd8526295cbc9ad4a220c0ad63`
 - WearAct checkpoint: https://huggingface.co/TaobaoTmall-AlgorithmProducts/WearAct-480p
 - Required Wan2.2 base components: https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B
 
