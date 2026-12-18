@@ -1,0 +1,15 @@
+# Model checkpoints and downloaded base-model components
+**/weights/
+**/*.safetensors
+**/*.ckpt
+**/*.pth
+**/*.pt
+
+# Runtime outputs and caches
+**/outputs/
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+**/venv/
+**/env/
+**/.cache/
