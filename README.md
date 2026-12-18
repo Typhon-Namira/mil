@@ -85,3 +85,5 @@ Review the upstream LICENSE and model card before use.
 <!-- Trigger repository automation -->
 
 <!-- Retry vendoring with latest branch head -->
+
+<!-- Retry vendoring after fixing gitlink removal -->
