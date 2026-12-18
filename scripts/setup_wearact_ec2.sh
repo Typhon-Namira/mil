@@ -21,14 +21,7 @@ if ! command -v git >/dev/null 2>&1; then
   sudo apt-get install -y git
 fi
 
-if [ ! -f "$WEARACT_DIR/requirements.txt" ]; then
-  git -C "$ROOT_DIR" submodule update --init --recursive
-fi
 
-if [ ! -f "$WEARACT_DIR/requirements.txt" ]; then
-  echo "ERROR: WearAct source was not found at $WEARACT_DIR" >&2
-  exit 1
-fi
 
 if ! command -v python3.11 >/dev/null 2>&1; then
   echo "ERROR: Python 3.11 is required. Install Python 3.11 on this Ubuntu image, then rerun." >&2
