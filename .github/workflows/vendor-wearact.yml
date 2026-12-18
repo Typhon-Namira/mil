@@ -23,7 +23,7 @@ jobs:
           UPSTREAM_SHA="a66095ecdbc322cd8526295cbc9ad4a220c0ad63"
           git fetch origin main
           git reset --hard origin/main
-          git rm -f third_party/WearAct
+          git rm -f -r third_party/WearAct
           git rm -f .gitmodules
           mkdir -p third_party
           git clone --quiet https://github.com/TaobaoTmall-AlgorithmProducts/WearAct.git /tmp/WearAct
