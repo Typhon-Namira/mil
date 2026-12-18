@@ -80,3 +80,6 @@ WearAct source and WearAct-480p checkpoint are published under
 **CC BY-NC-ND 4.0**. This repository setup is for non-commercial evaluation.
 Commercial use requires separate permission from the rights holder.
 Review the upstream LICENSE and model card before use.
+
+
+<!-- Trigger repository automation -->
