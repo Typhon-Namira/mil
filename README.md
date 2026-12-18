@@ -4,56 +4,79 @@ Workspace for the virtual try-on project.
 
 ## WearAct source
 
-The complete upstream WearAct repository is included as a pinned Git submodule at
+The complete official WearAct source is pinned as a Git submodule at
 `third_party/WearAct`.
 
 - Upstream: https://github.com/TaobaoTmall-AlgorithmProducts/WearAct
-- Pinned upstream commit: `a66095ecdbc322cd8526295cbc9ad4a220c0ad63`
-- Model: https://huggingface.co/TaobaoTmall-AlgorithmProducts/WearAct-480p
-- Base model: https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B
+- Pinned upstream commit: `a66095ecdbc322cd2b2cb6169a0d4e1ad499c322e`
+- WearAct checkpoint: https://huggingface.co/TaobaoTmall-AlgorithmProducts/WearAct-480p
+- Required Wan2.2 base components: https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B
 
-### Clone this repository with the full WearAct source
+### Clone the complete source
+
+Always clone with submodules enabled:
 
 ```bash
 git clone --recurse-submodules https://github.com/Typhon-Namira/mil.git
 cd mil
 ```
 
-If you already cloned `mil` without submodules:
+If `mil` was cloned without submodules:
 
 ```bash
 git submodule update --init --recursive
 ```
 
-### Install and download model weights
+The WearAct source is included through the pinned submodule; the model
+checkpoints are intentionally **not** stored in this Git repository.
 
-Run from the WearAct directory:
+### Prepare WearAct on AWS EC2
+
+Use a CUDA-enabled Ubuntu EC2 instance with an NVIDIA GPU and enough EBS
+storage for the model files and runtime cache. Confirm that `nvidia-smi`
+works, then run:
 
 ```bash
-cd third_party/WearAct
-conda create -n wearact python=3.11 -y
-conda activate wearact
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
-pip install -r requirements.txt
-python scripts/download_weights.py \
-  --hub hf \
-  --base-repo Wan-AI/Wan2.2-TI2V-5B \
-  --model-repo TaobaoTmall-AlgorithmProducts/WearAct-480p \
-  --output ./weights
+chmod +x scripts/setup_wearact_ec2.sh
+./scripts/setup_wearact_ec2.sh
 ```
 
-The official downloader retrieves the required Wan2.2 base components (VAE,
-UMT5 text encoder and tokenizer assets) and the WearAct-480p checkpoint.
-The large weights are intentionally excluded from Git and are stored locally
-under `third_party/WearAct/weights/`.
+The script creates `.venv-wearact`, installs PyTorch (CUDA 12.4) and the
+official WearAct requirements, and downloads the required model files directly
+onto that EC2 instance under:
 
-### License notice
+```
+third_party/WearAct/weights/
+├── Wan2.2-TI2V-5B/
+└── WearAct-480p/
+```
+
+The downloaded WearAct checkpoint is approximately 9.31 GiB; the required
+Wan2.2 VAE, UMT5 text encoder and tokenizer files are also downloaded.
+The full Wan2.2 base DiT shards are not required by the official WearAct
+download instructions.
+
+### Run the official example
+
+After setup:
+
+```bash
+source .venv-wearact/bin/activate
+cd third_party/WearAct
+
+python inference/main.py \
+  --model-path ./weights/Wan2.2-TI2V-5B \
+  --checkpoint ./weights/WearAct-480p/model.safetensors \
+  --input-video ./assets/examples/dance_01/input.mp4 \
+  --reference-image ./assets/examples/dance_01/reference.png \
+  --prompt "$(cat ./assets/examples/dance_01/prompt.txt)" \
+  --output-video ./outputs/dance_01.mp4 \
+  --save-compare-video ./outputs/dance_01_compare.mp4
+```
+
+### License
 
 WearAct source and WearAct-480p checkpoint are published under
-**CC BY-NC-ND 4.0**. This setup is for non-commercial evaluation only.
-Do not use commercially or distribute modified versions without separate
-permission from the rights holder. The Wan2.2 base model has its own license;
-review each component's terms independently.
-
-This repository links to the upstream source; it does not claim ownership of
-WearAct or its model weights.
+**CC BY-NC-ND 4.0**. This repository setup is for non-commercial evaluation.
+Commercial use requires separate permission from the rights holder.
+Review the upstream LICENSE and model card before use.
